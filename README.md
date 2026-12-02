@@ -89,6 +89,17 @@ That downloads the official Chromaprint `fpcalc.exe` and FLAC tools into
 `tools\`, runs the verification suite, and publishes a single-file
 self-contained `win-x64` exe to `publish\`.
 
+### Enabling CI (one-time)
+
+The GitHub integration used to create this repo cannot write workflow
+files (GitHub returns `403 Resource not accessible by integration`), so
+the ready-made workflow ships as `build-workflow.yml` in the repo root.
+To turn CI on: on GitHub, **Add file → Create new file**, name it
+`.github/workflows/build.yml`, paste the contents of `build-workflow.yml`,
+and commit. Every push to `main` then builds, runs the verification
+suite, checks the embedded 419-song checklist, and uploads the exe as an
+artifact.
+
 ## Third-party tools
 
 - [Chromaprint](https://acoustid.org/chromaprint) `fpcalc` — audio
