@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Download official fpcalc + FLAC tools
+        shell: pwsh
+        run: ./tools/download-tools.ps1
+
+      - name: Ensure ffmpeg for test fixtures
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+          }
+          ffmpeg -version | Select-Object -First 1
+
+      - name: Run verification suite
+        shell: pwsh
+        env:
+          FPCALC_PATH: ${{ github.workspace }}\tools\fpcalc.exe
+        run: dotnet run --project tests/TJRitzs.UnreleasedCollectionManager.Tests -c Release
+
+      - name: Publish single-file exe
+        shell: pwsh
+        run: dotnet publish src/TJRitzs.UnreleasedCollectionManager -c Release -o publish
+
+      - name: Verify embedded checklist (419 titles)
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem publish -Filter *.exe | Select-Object -First 1
+          $bytes = [IO.File]::ReadAllBytes($exe.FullName)
+          $text = [Text.Encoding]::UTF8.GetString($bytes)
+          $songs = Get-Content src/TJRitzs.UnreleasedCollectionManager.Core/Assets/tracker-master.json -Raw | ConvertFrom-Json
+          $found = 0
+          foreach ($s in $songs) { if ($text.Contains($s.title)) { $found++ } }
+          Write-Host "Titles embedded: $found / $($songs.Count)"
+          if ($found -ne $songs.Count) { throw "Embedded checklist incomplete" }
+          foreach ($m in @("tracker-master.json","tools.fpcalc.exe","tools.flac.exe")) {
+            if (-not $text.Contains($m)) { throw "Missing embedded resource $m" }
+          }
+
+      - name: Upload exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TJ-Ritzs-Unreleased-Collection-Manager
+          path: publish/*.exe
+          if-no-files-found: error

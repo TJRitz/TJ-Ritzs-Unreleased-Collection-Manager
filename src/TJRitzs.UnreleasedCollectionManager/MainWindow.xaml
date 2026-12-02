@@ -1,0 +1,354 @@
+<Window x:Class="TJRitzs.UnreleasedCollectionManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TJ's Unreleased Collection Manager"
+        Width="1320" Height="860" MinWidth="1020" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolVis" />
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="30" />
+        </Grid.RowDefinitions>
+
+        <!-- Title block (52px, editor-style) -->
+        <Border Grid.Row="0" Background="{StaticResource TjSurface}" BorderBrush="{StaticResource TjBorder}" BorderThickness="0,0,0,1">
+            <Grid Margin="16,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="TJ's Unreleased Collection Manager" FontSize="19" FontWeight="Bold"
+                               Foreground="{StaticResource TjText}" VerticalAlignment="Center" />
+                    <TextBlock Text="  ·  every leaked Weeknd song, hunted down and filed right"
+                               Foreground="{StaticResource TjTextMuted}" VerticalAlignment="Center" FontSize="12.5" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ProgressLabel}" Foreground="{StaticResource TjAccent}"
+                               FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <ProgressBar Width="180" Minimum="0" Maximum="100" Value="{Binding ProgressPercent, Mode=OneWay}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="196" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Nav -->
+            <Border Grid.Column="0" Background="{StaticResource TjSurface}" BorderBrush="{StaticResource TjBorder}" BorderThickness="0,0,1,0">
+                <StackPanel Margin="12">
+                    <Button Style="{StaticResource NavButton}" Content="Dashboard" Command="{Binding NavCommand}" CommandParameter="Dashboard" />
+                    <Button Style="{StaticResource NavButton}" Content="Library" Command="{Binding NavCommand}" CommandParameter="Library" />
+                    <Button Style="{StaticResource NavButton}" Content="Grab Queue" Command="{Binding NavCommand}" CommandParameter="Queue" />
+                    <Button Style="{StaticResource NavButton}" Content="Activity" Command="{Binding NavCommand}" CommandParameter="Activity" />
+                    <Button Style="{StaticResource NavButton}" Content="Settings" Command="{Binding NavCommand}" CommandParameter="Settings" />
+                    <Border Height="1" Background="{StaticResource TjBorder}" Margin="0,10" />
+                    <Button Style="{StaticResource NavButton}" Content="Open collection folder" Command="{Binding OpenCollectionCommand}" />
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="2,10,0,0"
+                               Text="This app never downloads audio. You click download in your browser; arrivals are verified, tagged, and filed automatically." />
+                </StackPanel>
+            </Border>
+
+            <!-- Dashboard -->
+            <ScrollViewer Grid.Column="1" Visibility="{Binding PageDashboard, Converter={StaticResource BoolVis}}" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="16">
+                    <UniformGrid Columns="4" Margin="0,0,0,12">
+                        <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                            <StackPanel><TextBlock Style="{StaticResource CardTitle}" Text="IN HAND" />
+                                <TextBlock Style="{StaticResource BigNumber}" Text="{Binding HaveCount}" />
+                                <TextBlock Style="{StaticResource Muted}" Text="songs at target quality" /></StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                            <StackPanel><TextBlock Style="{StaticResource CardTitle}" Text="UPGRADES WAITING" />
+                                <TextBlock Style="{StaticResource BigNumber}" Text="{Binding UpgradeCount}" />
+                                <TextBlock Style="{StaticResource Muted}" Text="better versions on the tracker" /></StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                            <StackPanel><TextBlock Style="{StaticResource CardTitle}" Text="MISSING" />
+                                <TextBlock Style="{StaticResource BigNumber}" Text="{Binding MissingCount}" />
+                                <TextBlock Style="{StaticResource Muted}" Text="leaked songs to hunt" /></StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel><TextBlock Style="{StaticResource CardTitle}" Text="GRAILS SECURED" />
+                                <TextBlock Style="{StaticResource BigNumber}">
+                                    <Run Text="{Binding GrailsSecured, Mode=OneWay}" /><Run Text=" / " /><Run Text="{Binding GrailsTotal, Mode=OneWay}" />
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource Muted}" Text="starred tracker grails" /></StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="START HERE" />
+                            <TextBlock TextWrapping="Wrap" Margin="0,0,0,10"
+                                       Text="1. Settings: point the app at your music folders, Downloads, and a collection folder.  2. Library: Scan.  3. Grab Queue: open links, download in your browser, and watch arrivals file themselves. Songs marked 'needs ears' are waiting on your call — nothing is ever guessed." />
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource AccentButton}" Content="Scan library" Command="{Binding ScanCommand}" />
+                                <Button Content="Open next 5 downloads" Command="{Binding OpenNextFiveCommand}" />
+                                <Button Content="Check links" Command="{Binding CheckLinksCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="PROGRESS BY ERA" />
+                            <ItemsControl ItemsSource="{Binding Eras}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,3">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="240" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="70" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Folder}" VerticalAlignment="Center" />
+                                            <ProgressBar Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding Percent, Mode=OneWay}" Margin="8,0" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Label}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="RECENT ACTIVITY" />
+                            <ListBox ItemsSource="{Binding Activity}" Height="180" BorderThickness="0" Background="Transparent">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextWrapping="Wrap">
+                                            <Run Text="{Binding TimestampUtc, StringFormat={}{0:HH:mm}, Mode=OneWay}" Foreground="{StaticResource TjTextMuted}" />
+                                            <Run Text="  " /><Run Text="{Binding Message, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Library -->
+            <Grid Grid.Column="1" Visibility="{Binding PageLibrary, Converter={StaticResource BoolVis}}" Margin="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBox Width="240" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" />
+                    <ComboBox Width="180" ItemsSource="{Binding LibraryFilters}" SelectedItem="{Binding Filter}" Margin="0,0,12,0" />
+                    <Button Style="{StaticResource AccentButton}" Content="Scan library" Command="{Binding ScanCommand}" />
+                    <Button Content="Resync checklist" Command="{Binding ResyncCommand}" />
+                    <Button Content="Apply tags to collection" Command="{Binding ApplyTagsCommand}" />
+                </StackPanel>
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Songs}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="★" Binding="{Binding GrailMark}" Width="30" />
+                        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" />
+                        <DataGridTextColumn Header="Era" Binding="{Binding Era}" Width="150" />
+                        <DataGridTextColumn Header="Year" Binding="{Binding Year}" Width="55" />
+                        <DataGridTextColumn Header="Portion" Binding="{Binding Portion}" Width="85" />
+                        <DataGridTextColumn Header="Target" Binding="{Binding TargetQuality}" Width="110" />
+                        <DataGridTextColumn Header="Your copy" Binding="{Binding CurrentLabel}" Width="170" />
+                        <DataGridTextColumn Header="State" Binding="{Binding StateLabel}" Width="130" />
+                        <DataGridTextColumn Header="Link" Binding="{Binding LinkLabel}" Width="130" />
+                        <DataGridTemplateColumn Header="Explicit" Width="150" IsReadOnly="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ComboBox Width="105"
+                                                  ItemsSource="{Binding DataContext.ExplicitOptions, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                  SelectedItem="{Binding ExplicitText, Mode=TwoWay}" />
+                                        <TextBlock Text="{Binding ExplicitFlag}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+
+            <!-- Grab Queue -->
+            <Grid Grid.Column="1" Visibility="{Binding PageQueue, Converter={StaticResource BoolVis}}" Margin="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="150" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button Style="{StaticResource AccentButton}" Content="Open next 5" Command="{Binding OpenNextFiveCommand}" />
+                    <Button Content="Check links" Command="{Binding CheckLinksCommand}" />
+                    <Button Content="Process Downloads now" Command="{Binding ProcessDownloadsCommand}" />
+                    <TextBlock Style="{StaticResource Muted}" VerticalAlignment="Center"
+                               Text="Grails first, full songs before snippets, biggest quality jumps first. You download; the watcher files." />
+                </StackPanel>
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Queue}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="★" Binding="{Binding GrailMark}" Width="30" />
+                        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" />
+                        <DataGridTextColumn Header="Era · Year" Binding="{Binding EraYear}" Width="180" />
+                        <DataGridTextColumn Header="Kind" Binding="{Binding Kind}" Width="80" />
+                        <DataGridTextColumn Header="Portion" Binding="{Binding Portion}" Width="85" />
+                        <DataGridTextColumn Header="Target" Binding="{Binding Target}" Width="110" />
+                        <DataGridTextColumn Header="Your copy" Binding="{Binding Current}" Width="150" />
+                        <DataGridTextColumn Header="Link" Binding="{Binding LinkLabel}" Width="140" />
+                        <DataGridTemplateColumn Header="Actions" Width="270" IsReadOnly="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Open link" Padding="8,2" MinHeight="24"
+                                                Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}" />
+                                        <Button Content="Grabbed" Padding="8,2" MinHeight="24"
+                                                Command="{Binding DataContext.MarkGrabbedCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}" />
+                                        <Button Content="Skip" Padding="8,2" MinHeight="24"
+                                                Command="{Binding DataContext.SkipCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Grid.Row="2" Style="{StaticResource CardTitle}" Text="SKIPPED FOR NOW" Margin="0,12,0,6" />
+                <DataGrid Grid.Row="3" ItemsSource="{Binding Skipped}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" />
+                        <DataGridTextColumn Header="Era · Year" Binding="{Binding EraYear}" Width="180" />
+                        <DataGridTemplateColumn Header="Actions" Width="120" IsReadOnly="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Unskip" Padding="8,2" MinHeight="24"
+                                            Command="{Binding DataContext.UnskipCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+
+            <!-- Activity -->
+            <Grid Grid.Column="1" Visibility="{Binding PageActivity, Converter={StaticResource BoolVis}}" Margin="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button Style="{StaticResource AccentButton}" Content="Process Downloads now" Command="{Binding ProcessDownloadsCommand}" />
+                    <Button Content="Scan library" Command="{Binding ScanCommand}" />
+                    <TextBlock Style="{StaticResource Muted}" VerticalAlignment="Center"
+                               Text="Unmatched files wait here. Pick the checklist song, hit File it — fingerprint verification still runs." />
+                </StackPanel>
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Unmatched}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="File" Binding="{Binding FileName}" Width="*" />
+                        <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="150" />
+                        <DataGridTextColumn Header="Note" Binding="{Binding Note}" Width="260" />
+                        <DataGridTextColumn Header="Suggestion" Binding="{Binding Suggestion}" Width="200" />
+                        <DataGridTemplateColumn Header="Assign to song" Width="320" IsReadOnly="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ComboBox Width="220" IsEditable="True"
+                                                  ItemsSource="{Binding DataContext.AllTitles, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                  Text="{Binding AssignTitle, Mode=TwoWay}" />
+                                        <Button Content="File it" Padding="8,2" MinHeight="24" Margin="6,0,0,0"
+                                                Command="{Binding DataContext.FileUnmatchedCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Grid.Row="2" Style="{StaticResource CardTitle}" Text="ACTIVITY LOG" Margin="0,12,0,6" />
+                <ListBox Grid.Row="3" ItemsSource="{Binding Activity}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock TextWrapping="Wrap">
+                                <Run Text="{Binding TimestampUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}, Mode=OneWay}" Foreground="{StaticResource TjTextMuted}" />
+                                <Run Text="  [" /><Run Text="{Binding Kind, Mode=OneWay}" /><Run Text="]  " />
+                                <Run Text="{Binding Message, Mode=OneWay}" />
+                            </TextBlock>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+
+            <!-- Settings -->
+            <ScrollViewer Grid.Column="1" Visibility="{Binding PageSettings, Converter={StaticResource BoolVis}}" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="16">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="LIBRARY FOLDERS (ONE PER LINE)" />
+                            <TextBox Text="{Binding SettingsLibraryFolders}" AcceptsReturn="True" Height="90" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Button Content="Add folder…" Click="AddLibraryFolder_Click" />
+                                <TextBlock Style="{StaticResource Muted}" VerticalAlignment="Center" Text="Your music folders — phone exports, PC library, wherever the 185 live." />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="DOWNLOADS FOLDER (WATCHED)" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding SettingsDownloads}" />
+                                <Button Grid.Column="1" Content="Browse…" Click="BrowseDownloads_Click" Margin="8,0,0,0" />
+                            </Grid>
+                            <CheckBox Content="Watch Downloads and file arrivals automatically" IsChecked="{Binding SettingsWatch}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="COLLECTION FOLDER" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding SettingsCollection}" />
+                                <Button Grid.Column="1" Content="Browse…" Click="BrowseCollection_Click" Margin="8,0,0,0" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                       Text="Era folders (2013 - Kiss Land, …) are created here. Replaced copies go to _Backups, lower-quality duplicates to _Duplicates, uncertain arrivals to _NeedsEars. Nothing is deleted." />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="TOOLS &amp; CHECKLIST" />
+                            <TextBlock Style="{StaticResource Muted}" Text="fpcalc path override (leave blank to use the bundled Chromaprint fpcalc)" Margin="0,0,0,4" />
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding SettingsFpcalc}" />
+                                <Button Grid.Column="1" Content="Browse…" Click="BrowseFpcalc_Click" Margin="8,0,0,0" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource Muted}" Text="Updated tracker-master.json (leave blank to use the bundled 419-song checklist)" Margin="0,0,0,4" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding SettingsChecklist}" />
+                                <Button Grid.Column="1" Content="Browse…" Click="BrowseChecklist_Click" Margin="8,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource AccentButton}" Content="Save settings" Command="{Binding SaveSettingsCommand}" />
+                        <Button Content="Resync checklist" Command="{Binding ResyncCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{StaticResource TjSurface}" BorderBrush="{StaticResource TjBorder}" BorderThickness="0,1,0,0">
+            <TextBlock Text="{Binding Status}" VerticalAlignment="Center" Margin="12,0"
+                       Foreground="{StaticResource TjTextMuted}" TextTrimming="CharacterEllipsis" />
+        </Border>
+    </Grid>
+</Window>

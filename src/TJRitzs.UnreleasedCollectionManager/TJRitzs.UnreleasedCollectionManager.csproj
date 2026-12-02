@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TJRitzs.UnreleasedCollectionManager</RootNamespace>
+    <AssemblyName>TJ Ritzs Unreleased Collection Manager</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishTrimmed>false</PublishTrimmed>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TJRitzs.UnreleasedCollectionManager.Core\TJRitzs.UnreleasedCollectionManager.Core.csproj" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+  <!-- Official tool binaries, fetched by tools/download-tools.ps1 (CI) or locally.
+       Embedded so the single-file exe carries them; extracted on first run. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\tools\fpcalc.exe" LogicalName="tools.fpcalc.exe" Condition="Exists('..\..\tools\fpcalc.exe')" />
+    <EmbeddedResource Include="..\..\tools\flac.exe" LogicalName="tools.flac.exe" Condition="Exists('..\..\tools\flac.exe')" />
+    <EmbeddedResource Include="..\..\tools\libFLAC.dll" LogicalName="tools.libFLAC.dll" Condition="Exists('..\..\tools\libFLAC.dll')" />
+  </ItemGroup>
+</Project>

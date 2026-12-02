@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A0C67704-93D0-4B1A-9223-BDBF3752A51A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TJRitzs.UnreleasedCollectionManager.Core", "src\TJRitzs.UnreleasedCollectionManager.Core\TJRitzs.UnreleasedCollectionManager.Core.csproj", "{7BAFF15C-1830-4966-8A79-1F34BD704BEB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TJRitzs.UnreleasedCollectionManager", "src\TJRitzs.UnreleasedCollectionManager\TJRitzs.UnreleasedCollectionManager.csproj", "{127E37EC-EECE-47CF-8206-50473167A9DF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4E01832A-C9EF-4491-9120-E49BA6FBEB5C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TJRitzs.UnreleasedCollectionManager.Tests", "tests\TJRitzs.UnreleasedCollectionManager.Tests\TJRitzs.UnreleasedCollectionManager.Tests.csproj", "{D55FE3F0-9D89-46B2-9E7E-A71BDEE0EDD8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7BAFF15C-1830-4966-8A79-1F34BD704BEB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7BAFF15C-1830-4966-8A79-1F34BD704BEB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7BAFF15C-1830-4966-8A79-1F34BD704BEB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7BAFF15C-1830-4966-8A79-1F34BD704BEB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{127E37EC-EECE-47CF-8206-50473167A9DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{127E37EC-EECE-47CF-8206-50473167A9DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{127E37EC-EECE-47CF-8206-50473167A9DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{127E37EC-EECE-47CF-8206-50473167A9DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D55FE3F0-9D89-46B2-9E7E-A71BDEE0EDD8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D55FE3F0-9D89-46B2-9E7E-A71BDEE0EDD8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D55FE3F0-9D89-46B2-9E7E-A71BDEE0EDD8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D55FE3F0-9D89-46B2-9E7E-A71BDEE0EDD8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7BAFF15C-1830-4966-8A79-1F34BD704BEB} = {A0C67704-93D0-4B1A-9223-BDBF3752A51A}
+		{127E37EC-EECE-47CF-8206-50473167A9DF} = {A0C67704-93D0-4B1A-9223-BDBF3752A51A}
+		{D55FE3F0-9D89-46B2-9E7E-A71BDEE0EDD8} = {4E01832A-C9EF-4491-9120-E49BA6FBEB5C}
+	EndGlobalSection
+EndGlobal
